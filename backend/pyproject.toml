@@ -1,0 +1,61 @@
+[project]
+name = "driftgate"
+version = "0.1.0"
+description = "Self-Healing API & Webhook Integration Plane"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.6.0",
+    "sqlalchemy[asyncio]>=2.0.36",
+    "asyncpg>=0.30.0",
+    "alembic>=1.14.0",
+    "orjson>=3.10.0",
+    "jsonschema>=4.23.0",
+    "httpx>=0.28.0",
+    "cryptography>=44.0.0",
+    "structlog>=24.4.0",
+    "prometheus-client>=0.21.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "hypothesis>=6.118.0",
+    "ruff>=0.8.0",
+    "pyright>=1.1.389",
+    "import-linter>=2.1",
+    "aiosqlite>=0.20.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.importlinter]
+root_package = "driftgate"
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+pythonVersion = "3.11"
+
+[[tool.importlinter.contracts]]
+name = "Domain layer must be pure (no adapters, api, or workers)"
+type = "forbidden"
+source_modules = ["driftgate.domain"]
+forbidden_modules = [
+    "driftgate.adapters",
+    "driftgate.api",
+    "driftgate.workers",
+]

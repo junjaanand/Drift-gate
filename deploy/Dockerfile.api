@@ -1,0 +1,15 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+RUN pip install --no-cache-dir uv
+
+COPY backend/pyproject.toml /app/backend/pyproject.toml
+WORKDIR /app/backend
+RUN uv sync --no-dev
+
+COPY backend /app/backend
+COPY vendor_sim /app/vendor_sim
+COPY consumer_demo /app/consumer_demo
+
+ENV PYTHONPATH=/app/backend:/app
+CMD ["uv", "run", "uvicorn", "driftgate.api.app:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2"]

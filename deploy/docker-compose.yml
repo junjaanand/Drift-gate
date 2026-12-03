@@ -1,0 +1,153 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-driftgate}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-driftgate}
+      POSTGRES_DB: ${POSTGRES_DB:-driftgate}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-driftgate}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  migrate:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.api
+    env_file:
+      - ../.env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-driftgate}:${POSTGRES_PASSWORD:-driftgate}@postgres:5432/${POSTGRES_DB:-driftgate}
+      DATABASE_URL_SYNC: postgresql://${POSTGRES_USER:-driftgate}:${POSTGRES_PASSWORD:-driftgate}@postgres:5432/${POSTGRES_DB:-driftgate}
+    command: ["uv", "run", "alembic", "upgrade", "head"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.api
+    env_file:
+      - ../.env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-driftgate}:${POSTGRES_PASSWORD:-driftgate}@postgres:5432/${POSTGRES_DB:-driftgate}
+      DATABASE_URL_SYNC: postgresql://${POSTGRES_USER:-driftgate}:${POSTGRES_PASSWORD:-driftgate}@postgres:5432/${POSTGRES_DB:-driftgate}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  vendor-sim:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.api
+    env_file:
+      - ../.env
+    command: ["uv", "run", "uvicorn", "vendor_sim.app:app", "--host", "0.0.0.0", "--port", "8001"]
+    depends_on:
+      - api
+    ports:
+      - "8001:8001"
+    restart: unless-stopped
+
+  consumer-demo:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.api
+    env_file:
+      - ../.env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-driftgate}:${POSTGRES_PASSWORD:-driftgate}@postgres:5432/${POSTGRES_DB:-driftgate}
+    command: ["uv", "run", "uvicorn", "consumer_demo.app:app", "--host", "0.0.0.0", "--port", "8002"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - "8002:8002"
+    restart: unless-stopped
+
+  worker-pipeline:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.api
+    env_file:
+      - ../.env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-driftgate}:${POSTGRES_PASSWORD:-driftgate}@postgres:5432/${POSTGRES_DB:-driftgate}
+    command: ["uv", "run", "python", "-m", "driftgate.workers.pipeline"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    deploy:
+      replicas: 2
+    restart: unless-stopped
+
+  worker-reaper:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.api
+    env_file:
+      - ../.env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-driftgate}:${POSTGRES_PASSWORD:-driftgate}@postgres:5432/${POSTGRES_DB:-driftgate}
+    command: ["uv", "run", "python", "-m", "driftgate.workers.reaper"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  worker-heal:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.api
+    env_file:
+      - ../.env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-driftgate}:${POSTGRES_PASSWORD:-driftgate}@postgres:5432/${POSTGRES_DB:-driftgate}
+    command: ["uv", "run", "python", "-m", "driftgate.workers.heal"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  worker-outbox:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.api
+    env_file:
+      - ../.env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-driftgate}:${POSTGRES_PASSWORD:-driftgate}@postgres:5432/${POSTGRES_DB:-driftgate}
+    command: ["uv", "run", "python", "-m", "driftgate.workers.outbox"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  caddy:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.web
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-http://localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  pg_data:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,355 @@
+{
+  "generated_at": "2026-12-03T08:25:39.303268+00:00",
+  "environment": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.16",
+    "cpu_count": 16,
+    "note": "'off' runs real Cartographer heuristics + subprocess verifier. 'cassette' uses constrained deterministic Author fixtures (offline). 'live' calls groq/openai/gpt-oss-120b with up to 3 Verifier->Author critique iterations."
+  },
+  "scenarios": [
+    {
+      "llm_mode": "off",
+      "scenario": "S1",
+      "seeds": 3,
+      "healed": 3,
+      "llm_free_heals": 3,
+      "escalated": 0,
+      "false_positives": 0,
+      "regression_escapes": 0,
+      "avg_ms": 608.7
+    },
+    {
+      "llm_mode": "off",
+      "scenario": "S2",
+      "seeds": 3,
+      "healed": 0,
+      "llm_free_heals": 0,
+      "escalated": 3,
+      "false_positives": 0,
+      "regression_escapes": 0,
+      "avg_ms": 0.0
+    },
+    {
+      "llm_mode": "off",
+      "scenario": "S3",
+      "seeds": 3,
+      "healed": 0,
+      "llm_free_heals": 0,
+      "escalated": 3,
+      "false_positives": 0,
+      "regression_escapes": 0,
+      "avg_ms": 567.0
+    },
+    {
+      "llm_mode": "off",
+      "scenario": "S4",
+      "seeds": 3,
+      "healed": 0,
+      "llm_free_heals": 0,
+      "escalated": 3,
+      "false_positives": 0,
+      "regression_escapes": 0,
+      "avg_ms": 0.0
+    },
+    {
+      "llm_mode": "off",
+      "scenario": "S5",
+      "seeds": 3,
+      "healed": 3,
+      "llm_free_heals": 3,
+      "escalated": 0,
+      "false_positives": 0,
+      "regression_escapes": 0,
+      "avg_ms": 577.7
+    },
+    {
+      "llm_mode": "off",
+      "scenario": "S6",
+      "seeds": 3,
+      "healed": 0,
+      "llm_free_heals": 0,
+      "escalated": 0,
+      "false_positives": 0,
+      "regression_escapes": 0,
+      "avg_ms": 0.0
+    },
+    {
+      "llm_mode": "off",
+      "scenario": "S7",
+      "seeds": 3,
+      "healed": 3,
+      "llm_free_heals": 3,
+      "escalated": 0,
+      "false_positives": 0,
+      "regression_escapes": 0,
+      "avg_ms": 505.3
+    },
+    {
+      "llm_mode": "off",
+      "scenario": "S8",
+      "seeds": 3,
+      "healed": 3,
+      "llm_free_heals": 3,
+      "escalated": 0,
+      "false_positives": 0,
+      "regression_escapes": 0,
+      "avg_ms": 562.0
+    },
+    {
+      "llm_mode": "off",
+      "scenario": "S9",
+      "seeds": 3,
+      "healed": 0,
+      "llm_free_heals": 0,
+      "escalated": 0,
+      "false_positives": 0,
+      "regression_escapes": 0,
+      "avg_ms": 5.3
+    },
+    {
+      "llm_mode": "cassette",
+      "scenario": "S1",
+      "seeds": 3,
+      "healed": 3,
+      "llm_free_heals": 3,
+      "escalated": 0,
+      "false_positives": 0,
+      "regression_escapes": 0,
+      "avg_ms": 634.7
+    },
+    {
+      "llm_mode": "cassette",
+      "scenario": "S2",
+      "seeds": 3,
+      "healed": 3,
+      "llm_free_heals": 0,
+      "escalated": 0,
+      "false_positives": 0,
+      "regression_escapes": 0,
+      "avg_ms": 807.0
+    },
+    {
+      "llm_mode": "cassette",
+      "scenario": "S3",
+      "seeds": 3,
+      "healed": 0,
+      "llm_free_heals": 0,
+      "escalated": 3,
+      "false_positives": 0,
+      "regression_escapes": 0,
+      "avg_ms": 718.3
+    },
+    {
+      "llm_mode": "cassette",
+      "scenario": "S4",
+      "seeds": 3,
+      "healed": 3,
+      "llm_free_heals": 0,
+      "escalated": 0,
+      "false_positives": 0,
+      "regression_escapes": 0,
+      "avg_ms": 608.7
+    },
+    {
+      "llm_mode": "cassette",
+      "scenario": "S5",
+      "seeds": 3,
+      "healed": 3,
+      "llm_free_heals": 3,
+      "escalated": 0,
+      "false_positives": 0,
+      "regression_escapes": 0,
+      "avg_ms": 619.7
+    },
+    {
+      "llm_mode": "cassette",
+      "scenario": "S6",
+      "seeds": 3,
+      "healed": 0,
+      "llm_free_heals": 0,
+      "escalated": 0,
+      "false_positives": 0,
+      "regression_escapes": 0,
+      "avg_ms": 0.0
+    },
+    {
+      "llm_mode": "cassette",
+      "scenario": "S7",
+      "seeds": 3,
+      "healed": 3,
+      "llm_free_heals": 3,
+      "escalated": 0,
+      "false_positives": 0,
+      "regression_escapes": 0,
+      "avg_ms": 791.0
+    },
+    {
+      "llm_mode": "cassette",
+      "scenario": "S8",
+      "seeds": 3,
+      "healed": 3,
+      "llm_free_heals": 3,
+      "escalated": 0,
+      "false_positives": 0,
+      "regression_escapes": 0,
+      "avg_ms": 750.0
+    },
+    {
+      "llm_mode": "cassette",
+      "scenario": "S9",
+      "seeds": 3,
+      "healed": 0,
+      "llm_free_heals": 0,
+      "escalated": 0,
+      "false_positives": 0,
+      "regression_escapes": 0,
+      "avg_ms": 0.0
+    },
+    {
+      "llm_mode": "live",
+      "scenario": "S1",
+      "seeds": 3,
+      "healed": 3,
+      "llm_free_heals": 3,
+      "escalated": 0,
+      "false_positives": 0,
+      "regression_escapes": 0,
+      "avg_ms": 656.0
+    },
+    {
+      "llm_mode": "live",
+      "scenario": "S2",
+      "seeds": 3,
+      "healed": 3,
+      "llm_free_heals": 0,
+      "escalated": 0,
+      "false_positives": 0,
+      "regression_escapes": 0,
+      "avg_ms": 2380.0
+    },
+    {
+      "llm_mode": "live",
+      "scenario": "S3",
+      "seeds": 3,
+      "healed": 0,
+      "llm_free_heals": 0,
+      "escalated": 3,
+      "false_positives": 0,
+      "regression_escapes": 0,
+      "avg_ms": 505.0
+    },
+    {
+      "llm_mode": "live",
+      "scenario": "S4",
+      "seeds": 3,
+      "healed": 3,
+      "llm_free_heals": 0,
+      "escalated": 0,
+      "false_positives": 0,
+      "regression_escapes": 0,
+      "avg_ms": 6244.3
+    },
+    {
+      "llm_mode": "live",
+      "scenario": "S5",
+      "seeds": 3,
+      "healed": 3,
+      "llm_free_heals": 3,
+      "escalated": 0,
+      "false_positives": 0,
+      "regression_escapes": 0,
+      "avg_ms": 801.7
+    },
+    {
+      "llm_mode": "live",
+      "scenario": "S6",
+      "seeds": 3,
+      "healed": 0,
+      "llm_free_heals": 0,
+      "escalated": 0,
+      "false_positives": 0,
+      "regression_escapes": 0,
+      "avg_ms": 0.0
+    },
+    {
+      "llm_mode": "live",
+      "scenario": "S7",
+      "seeds": 3,
+      "healed": 3,
+      "llm_free_heals": 3,
+      "escalated": 0,
+      "false_positives": 0,
+      "regression_escapes": 0,
+      "avg_ms": 494.0
+    },
+    {
+      "llm_mode": "live",
+      "scenario": "S8",
+      "seeds": 3,
+      "healed": 3,
+      "llm_free_heals": 3,
+      "escalated": 0,
+      "false_positives": 0,
+      "regression_escapes": 0,
+      "avg_ms": 499.7
+    },
+    {
+      "llm_mode": "live",
+      "scenario": "S9",
+      "seeds": 3,
+      "healed": 0,
+      "llm_free_heals": 0,
+      "escalated": 0,
+      "false_positives": 0,
+      "regression_escapes": 0,
+      "avg_ms": 0.0
+    }
+  ],
+  "mutants": [
+    {
+      "id": "M1",
+      "description": "Required field sourced from literal",
+      "caught": true
+    },
+    {
+      "id": "M2",
+      "description": "Wrong sibling path",
+      "caught": true
+    },
+    {
+      "id": "M3",
+      "description": "Wrong unit multiplier",
+      "caught": true
+    },
+    {
+      "id": "M4",
+      "description": "Drops old v1 fallback",
+      "caught": true
+    },
+    {
+      "id": "M5",
+      "description": "Two fields share one source path",
+      "caught": true
+    },
+    {
+      "id": "M6",
+      "description": "Wrong epoch scale",
+      "caught": true
+    },
+    {
+      "id": "M7",
+      "description": "Timeout kill",
+      "caught": true
+    },
+    {
+      "id": "M8",
+      "description": "Unconsumed source leaf tracked by V10",
+      "caught": true
+    },
+    {
+      "id": "M9",
+      "description": "Rendered code diverges (V11)",
+      "caught": true
+    }
+  ]
+}

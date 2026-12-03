@@ -1,0 +1,10 @@
+FROM node:22-alpine AS builder
+WORKDIR /web
+COPY web/package.json web/package-lock.json* /web/
+RUN npm install
+COPY web /web
+RUN npm run build
+
+FROM caddy:2-alpine
+COPY --from=builder /web/dist /srv/web
+COPY deploy/Caddyfile /etc/caddy/Caddyfile
