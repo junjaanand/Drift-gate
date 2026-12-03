@@ -1,0 +1,32 @@
+databases:
+  - name: driftgate-db
+    plan: free
+    databaseName: driftgate
+    user: driftgate
+
+services:
+  - type: web
+    name: driftgate
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /readyz
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: driftgate-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DOWNSTREAM_DEFAULT_SECRET
+        generateValue: true
+      - key: DEMO_MODE
+        value: "true"
+      - key: LLM_PROVIDER
+        value: groq
+      - key: LLM_MODEL_AUTHOR
+        value: openai/gpt-oss-120b
+      - key: LLM_MODEL_FAST
+        value: qwen/qwen3.8-27b
+      - key: LLM_API_KEY
+        sync: false

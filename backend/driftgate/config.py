@@ -1,4 +1,33 @@
+import os
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+
+from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+def normalize_pg_async_url(raw_url: str) -> str:
+    """Normalize managed Postgres URLs (postgres://, sslmode=require) for SQLAlchemy + asyncpg."""
+    url = raw_url.strip()
+    if url.startswith("postgres://"):
+        url = "postgresql+asyncpg://" + url[len("postgres://") :]
+    elif url.startswith("postgresql://"):
+        url = "postgresql+asyncpg://" + url[len("postgresql://") :]
+
+    if url.startswith("postgresql+asyncpg://") and "?" in url:
+        parts = urlsplit(url)
+        cleaned: list[tuple[str, str]] = []
+        for k, v in parse_qsl(parts.query, keep_blank_values=True):
+            if k == "sslmode":
+                ssl_val = "require" if v in {"require", "verify-ca", "verify-full"} else v
+                cleaned.append(("ssl", ssl_val))
+            elif k == "channel_binding":
+                continue
+            else:
+                cleaned.append((k, v))
+        url = urlunsplit(
+            (parts.scheme, parts.netloc, parts.path, urlencode(cleaned), parts.fragment)
+        )
+    return url
 
 
 class Settings(BaseSettings):
@@ -6,6 +35,23 @@ class Settings(BaseSettings):
 
     database_url: str = "postgresql+asyncpg://driftgate:driftgate@localhost:5432/driftgate"
     database_url_sync: str = "postgresql://driftgate:driftgate@localhost:5432/driftgate"
+
+    @field_validator("database_url", mode="before")
+    @classmethod
+    def _clean_database_url(cls, value: str) -> str:
+        return normalize_pg_async_url(str(value))
+
+    @model_validator(mode="after")
+    def _apply_cloud_inprocess_defaults(self) -> "Settings":
+        if os.getenv("DRIFTGATE_CLOUD_INPROCESS", "").lower() in {"1", "true", "yes"}:
+            if "VENDOR_SIM_URL" not in os.environ:
+                self.vendor_sim_url = "http://127.0.0.1:8001"
+            if "CONSUMER_DEMO_URL" not in os.environ:
+                self.consumer_demo_url = "http://127.0.0.1:8002"
+            if "DRIFTGATE_INGEST_BASE" not in os.environ:
+                port = os.getenv("PORT", "8000")
+                self.driftgate_ingest_base = f"http://127.0.0.1:{port}"
+        return self
 
     secret_key: str = "dev-fernet-secret-key"
     downstream_default_secret: str = "dev-downstream-signing-secret-change-me"

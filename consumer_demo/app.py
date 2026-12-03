@@ -11,10 +11,12 @@ from pydantic import BaseModel, Field, StrictInt
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
+from driftgate.config import normalize_pg_async_url
+
 app = FastAPI(title="Consumer Demo Ledger", version="0.2.0")
 
-DATABASE_URL = os.getenv(
-    "DATABASE_URL", "postgresql+asyncpg://driftgate:driftgate@postgres:5432/driftgate"
+DATABASE_URL = normalize_pg_async_url(
+    os.getenv("DATABASE_URL", "postgresql+asyncpg://driftgate:driftgate@postgres:5432/driftgate")
 )
 DOWNSTREAM_SECRET = os.getenv(
     "DOWNSTREAM_DEFAULT_SECRET", "dev-downstream-signing-secret-change-me"
