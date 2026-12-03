@@ -179,7 +179,8 @@ async def emit_webhook(req: EmitRequest) -> dict:
     raw_body = json.dumps(payload, separators=(",", ":")).encode("utf-8")
     sig_header = sign_payload(SIGNING_SECRET, raw_body)
 
-    base = (req.ingest_base or DEFAULT_INGEST_BASE).rstrip("/")
+    default_base = os.getenv("DRIFTGATE_INGEST_BASE", DEFAULT_INGEST_BASE)
+    base = (req.ingest_base or default_base).rstrip("/")
     target = f"{base}/i/{req.workspace_id}/{req.source}"
 
     async with httpx.AsyncClient(timeout=5.0) as client:

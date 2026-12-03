@@ -7,7 +7,7 @@ interface Props {
   healCases: HealCaseSummary[];
   activeCaseDetail: HealCaseDetail | null;
   busy: boolean;
-  onEmit: (scenario: string, count: number) => Promise<void>;
+  onEmit: (scenario: string, count: number) => Promise<boolean | void>;
   onReset: () => Promise<void>;
   onApproveCase: (caseId: string) => Promise<void>;
   onRejectCase: (caseId: string) => Promise<void>;
@@ -45,14 +45,22 @@ export function LiveFlow({
     setTourBusy(true);
     try {
       setTourStage("1/3 · Emitting 3x Healthy v1 webhooks to build Golden Regression Corpus...");
-      await onEmit("v1", 3);
+      const ok1 = await onEmit("v1", 3);
+      if (ok1 === false) {
+        setTourStage(null);
+        return;
+      }
       await new Promise((r) => setTimeout(r, 1600));
       setTourStage(
         driftScenario === "s2_type_change"
           ? "2/3 · Shipping Breaking v2 Drift (amount cents → decimal string) for Groq AI + V1-V11 Sandbox..."
           : "2/3 · Shipping Breaking v2 Drift (renames + nesting) for 0-LLM Cartographer + V1-V11 Sandbox...",
       );
-      await onEmit(driftScenario, 3);
+      const ok2 = await onEmit(driftScenario, 3);
+      if (ok2 === false) {
+        setTourStage(null);
+        return;
+      }
       setTourStage(
         "3/3 · Quarantine locked at 0 loss. Inspect synthesized patch on the right and click Approve & Drain!",
       );

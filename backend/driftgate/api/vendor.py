@@ -59,6 +59,7 @@ async def trigger_vendor_traffic(req: TrafficTriggerRequest) -> dict:
                         "workspace_id": req.workspace_id,
                         "scenario": sc,
                         "amount_cents": 2500 + idx * 100,
+                        "ingest_base": settings.driftgate_ingest_base,
                     },
                 )
                 r.raise_for_status()

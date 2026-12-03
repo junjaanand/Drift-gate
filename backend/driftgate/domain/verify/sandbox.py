@@ -11,7 +11,7 @@ _CHILD_SCRIPT = """
 import json, os, sys
 if os.name != "nt":
     import resource
-    resource.setrlimit(resource.RLIMIT_AS, (256 * 1024 * 1024, 256 * 1024 * 1024))
+    resource.setrlimit(resource.RLIMIT_AS, (512 * 1024 * 1024, 512 * 1024 * 1024))
     resource.setrlimit(resource.RLIMIT_CPU, (2, 2))
     resource.setrlimit(resource.RLIMIT_NOFILE, (32, 32))
 
@@ -80,7 +80,7 @@ _RENDERED_CHILD_SCRIPT = """
 import json, os, sys
 if os.name != "nt":
     import resource
-    resource.setrlimit(resource.RLIMIT_AS, (256 * 1024 * 1024, 256 * 1024 * 1024))
+    resource.setrlimit(resource.RLIMIT_AS, (512 * 1024 * 1024, 512 * 1024 * 1024))
     resource.setrlimit(resource.RLIMIT_CPU, (2, 2))
     resource.setrlimit(resource.RLIMIT_NOFILE, (32, 32))
 

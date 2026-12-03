@@ -87,8 +87,8 @@ export default function App() {
 
   useStream(workspaceId, refreshData);
 
-  async function handleEmit(scenario: string, count: number) {
-    if (!workspaceId) return;
+  async function handleEmit(scenario: string, count: number): Promise<boolean> {
+    if (!workspaceId) return false;
     setBusy(true);
     setError(null);
     try {
@@ -102,8 +102,10 @@ export default function App() {
         throw new Error(err.detail || `Emit failed (HTTP ${res.status})`);
       }
       await refreshData();
+      return true;
     } catch (err) {
       setError(String(err));
+      return false;
     } finally {
       setBusy(false);
     }

@@ -5,7 +5,7 @@ interface Props {
   workspaceId: string;
   settings: WorkspaceSettings | undefined;
   busy: boolean;
-  onEmit: (scenario: string, count: number) => Promise<void>;
+  onEmit: (scenario: string, count: number) => Promise<boolean | void>;
   onReset: () => Promise<void>;
   onRefresh: () => void;
   onError: (msg: string) => void;

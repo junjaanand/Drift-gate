@@ -17,6 +17,7 @@ RUN uv sync --no-dev
 COPY backend /app/backend
 COPY vendor_sim /app/vendor_sim
 COPY consumer_demo /app/consumer_demo
+COPY docs /app/docs
 COPY scripts /app/scripts
 COPY --from=web-builder /web/dist /app/web_dist
 
